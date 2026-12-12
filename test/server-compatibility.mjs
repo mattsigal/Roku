@@ -73,7 +73,7 @@ const selections = {
     'source/utils/searchGroups.bs': null,
     'source/utils/mediaDedup.bs': null,
     'components/search/SearchRow.bs': ['dedupeCopies'],
-    'source/utils/SeerrUtils.bs': ['SeerrEscapeJsonString', 'SeerrJsonFromPairs', 'SeerrFormatJson', 'SeerrFormatJsonValue', 'SeerrStreamingRegion', 'SeerrStreamingProviders', 'SeerrRequestDownloadSummary', 'SeerrDownloadEntryState', 'SeerrDownloadStateRank', 'SeerrParseTimeLeft', 'SeerrTimeLeftText', 'SeerrDownloadLabel', 'SeerrDownloadLabelParts', 'SeerrDownloadStateWord', 'SeerrDownloadBarColor', 'SeerrDownloadSizeText', 'SeerrByteUnit', 'SeerrScaleBytes', 'SeerrQueueHasWork', 'SeerrDownloadKey', 'SeerrIsNumber', 'isValidStringValue', 'IsSeerrSeriesPart', 'SeerrDownloadIsStuck', 'SeerrArrEntryKey', 'SeerrArrGoneFromQueue', 'SeerrArrQueueHasTitle', 'SeerrArrFlagIs', 'SeerrArrQueueForSeasons', 'SeerrArrNotFoundYet', 'SeerrRequestNotFoundYet', 'SeerrArrReason', 'SeerrArrHealthy', 'SeerrArrServiceName', 'SeerrArrQueuePath', 'SeerrArrRemovePath', 'SeerrIdText', 'SeerrLower', 'SeerrArrQueuePathForDetails', 'SeerrDetailDownload', 'SeerrMediaNotFoundYet', 'SeerrReplaceableDownload', 'GetSeerrDisplayName'],
+    'source/utils/SeerrUtils.bs': ['SeerrEscapeJsonString', 'SeerrJsonFromPairs', 'SeerrFormatJson', 'SeerrFormatJsonValue', 'SeerrStreamingRegion', 'SeerrStreamingProviders', 'SeerrRequestDownloadSummary', 'SeerrDownloadEntryState', 'SeerrDownloadStateRank', 'SeerrParseTimeLeft', 'SeerrTimeLeftText', 'SeerrDownloadLabel', 'SeerrDownloadLabelParts', 'SeerrDownloadStateWord', 'SeerrDownloadBarColor', 'SeerrDownloadSizeText', 'SeerrByteUnit', 'SeerrScaleBytes', 'SeerrQueueHasWork', 'SeerrDownloadKey', 'SeerrIsNumber', 'isValidStringValue', 'IsSeerrSeriesPart', 'SeerrDownloadIsStuck', 'SeerrArrEntryKey', 'SeerrArrGoneFromQueue', 'SeerrArrQueueHasTitle', 'SeerrArrFlagIs', 'SeerrArrQueueForSeasons', 'SeerrArrNotFoundYet', 'SeerrRequestNotFoundYet', 'SeerrArrReason', 'SeerrArrHealthy', 'SeerrArrServiceName', 'SeerrArrQueuePath', 'SeerrArrRemovePath', 'SeerrIdText', 'SeerrLower', 'SeerrArrQueuePathForDetails', 'SeerrDetailDownload', 'SeerrMediaNotFoundYet', 'SeerrReplaceableDownload', 'GetSeerrDisplayName', 'HasSeerrPermission', 'CanManageRequests', 'IsItemAvailable', 'IsItemBlacklisted', 'IsItemNsfw'],
     'source/utils/libraryOrder.bs': null,
     'source/utils/detailSectionLayout.bs': null,
     'source/utils/originalTitle.bs': null,
@@ -142,18 +142,20 @@ const selections = {
     'components/ItemGrid/LoadItemsTask2.bs': ['getTargetImageURL', 'getTargetServerUrl', 'isUsingRemoteServer'],
     'source/api/userauth.bs': ['passwordLoginRequest', 'validPasswordLogin', 'passwordLoginError', 'signInRefusedMessage', 'AuthenticateViaQuickConnect', 'sessionLoginOf'],
     'source/utils/config.bs': ['current_user_id', 'get_user_setting', 'settingOr', 'getSavedUsers', 'savedUserFirst', 'findConfigTreeKey'],
-    'source/utils/misc.bs': ['normalizeDetailScreenStyleToken', 'coreFocusColor', 'focusColorIn', 'formatSceneGraphColor', 'normalizeSceneGraphColorString', 'sessionNow', 'storeSession', 'serverIdentityNow', 'reusableOnTask', 'onTaskThread', 'startupPrefetchAnswer', 'isLocalhost', 'isSupportedMediaServer', 'isSiloSystemInfo', 'urlCandidates', 'isValid', 'isAllValid', 'isStringEqual', 'isChainValid', 'chainLookupReturn', 'chainLookup', 'isValidAndNotEmpty', 'serverVersionMeetsMinimumRequirements', 'playlistRenumbersAfterDelete', 'toString', 'isSeerrFilterRow', 'getHomeBackdropBlurAmount', 'getHomeBackdropStyle', 'inArray', 'guidKey', 'isString', 'toBoolean', 'leftPad', 'secondsToHuman', 'isServerDate', 'releaseDay', 'ratingIntervalsFor', 'stableSorted', 'arrangeByStoredOrder', 'collectionPlaylist', 'collectionGroups', 'collectionLabel', 'nearsCollectionEnd', 'collectionPeople', 'shuffleArray'],
+    'source/utils/misc.bs': ['normalizeDetailScreenStyleToken', 'coreFocusColor', 'focusColorIn', 'formatSceneGraphColor', 'normalizeSceneGraphColorString', 'sessionNow', 'storeSession', 'serverIdentityNow', 'reusableOnTask', 'onTaskThread', 'startupPrefetchAnswer', 'isLocalhost', 'isSupportedMediaServer', 'isSiloSystemInfo', 'urlCandidates', 'isValid', 'isAllValid', 'isStringEqual', 'isChainValid', 'chainLookupReturn', 'chainLookup', 'isValidAndNotEmpty', 'serverVersionMeetsMinimumRequirements', 'playlistRenumbersAfterDelete', 'toString', 'isSeerrFilterRow', 'getHomeBackdropBlurAmount', 'getHomeBackdropStyle', 'inArray', 'guidKey', 'isString', 'toBoolean', 'leftPad', 'secondsToHuman', 'isServerDate', 'releaseDay', 'ratingIntervalsFor', 'stableSorted', 'arrangeByStoredOrder', 'collectionPlaylist', 'collectionGroups', 'collectionLabel', 'nearsCollectionEnd', 'collectionPeople', 'shuffleArray', 'mediaTypeBadgeKind', 'showsMediaTypeBadges'],
     'source/ShowScenes.bs': ['ServerVersionCheck', 'startDetailExtras', 'isSeerrCastMember'],
     'source/utils/multiserver.bs': ['buildURLForSession', 'buildImageURLForServer', 'librariesByServer'],
     'source/utils/detailsBackdropCycle.bs': ['backdropCycleUrls', 'backdropCycleOrder'],
     'source/api/Items.bs': ['ItemMetaData', 'playbackDeviceProfile', 'asksForServerStream', 'asksToEncodeVideo', 'audioQualityLabel'],
     'components/video/VideoPlayerView.bs': ['startEmbyPreview', 'nextTranscodeStep', 'retryAction', 'retryFrom', 'streamSummary', 'liveFallbackMethod', 'liveReResolveRequest', 'rewindStartupStall', 'liveHoldback', 'noteLivePoint', 'liveReconnectingLabel', 'rokuAudioTrack'],
     'components/itemMenu/ItemMenuTask.bs': ['playlistRenumbered'],
-    'components/home/Home.bs': ['blurMatchingLoadWidth'],
+    'components/home/homeRowStack.bs': ['blurMatchingLoadWidth'],
     'components/home/HomeItem.bs': ['onPosterLoadStatusChanged', 'retryPoster'],
-    'components/home/HomeRows.bs': ['toNormalizedString'],
+    'components/home/HomeRows.bs': ['toNormalizedString', 'seerrCardKey'],
+    'components/home/CarouselPanel.bs': ['outsideCard', 'panelKey'],
+    'components/tasks/FetchRatingsTask.bs': ['ratingsCacheKey'],
     'components/tasks/MultiServerTask.bs': ['withSortFields', 'withField'],
-    'components/home/LoadItemsTask.bs': ['isPlaylistOrder', 'playableMembers', 'normalizeLatestItems', 'oneCardPerSeries', 'seriesCardForLatestItem', 'firstItems', 'providerKeys', 'indexByProviderIds', 'getBoolSetting', 'getStringSetting', 'appendRadarrCalendar', 'radarrRowRelease', 'appendSonarrCalendar', 'sonarrRowPicks', 'sonarrEpisodeCode', 'calendarSubtitle', 'sortByCalendarDate', 'rowSortByParam', 'rowSortOrderParam'],
+    'components/home/LoadItemsTask.bs': ['isPlaylistOrder', 'playableMembers', 'normalizeLatestItems', 'oneCardPerSeries', 'seriesCardForLatestItem', 'firstItems', 'providerKeys', 'indexByProviderIds', 'getBoolSetting', 'getStringSetting', 'appendRadarrCalendar', 'radarrRowRelease', 'appendSonarrCalendar', 'sonarrRowPicks', 'sonarrEpisodeCode', 'calendarSubtitle', 'sortByCalendarDate', 'rowSortByParam', 'rowSortOrderParam', 'seerrPageCount'],
     'components/home/MediaBarTask.bs': ['pickSlides', 'appendCopy', 'followedFirst', 'isFollowedSeries', 'seriesIdOf', 'seriesIdsOf', 'keepSlide', 'filterAndDedupeItems', 'dedupeKeys', 'externalSlideItem', 'addExternalDetails', 'applyExternalDetails', 'filterItemsByExcludedGenres'],
     'source/api/Image.bs': ['ImageURL', 'metadataPosterURL', 'chapterImageURL'],
     'components/account/AccountDialog.bs': ['accountImageURL'],
@@ -444,7 +446,17 @@ source += '\n' + (await readFile('source/utils/mediaBarSavedSet.bs', 'utf8')).re
 source += '\n' + await readFile('test/media-bar-saved-set.bs', 'utf8');
 source += '\n' + (await readFile('source/utils/seerrSliders.bs', 'utf8')).replace(/^import .*$/gm, '');
 source += '\n' + await readFile('test/seerr-sliders.bs', 'utf8');
-source += '\n' + (await readFile('source/utils/SeerrUtils.bs', 'utf8')).match(/^const SEERR_(?:MEDIA|REQUEST)_\w+ = .+$/gm).join('\n');
+source += '\n' + (await readFile('source/utils/SeerrUtils.bs', 'utf8')).match(/^const SEERR_(?:MEDIA|REQUEST|PERMISSION)_\w+ = .+$/gm).join('\n');
+// The row rules alone, since opening a tile pushes a screen
+const seerrHomeRowsFile = await readFile('source/utils/seerrHomeRows.bs', 'utf8');
+source += '\nnamespace seerrHomeRows\n';
+for (const name of ['DiscoverRowIds', 'Shortcuts', 'Kept', 'RequestedBy', 'ShowsRecentlyAdded']) {
+    const match = seerrHomeRowsFile.match(new RegExp(`^    function ${name}\\([^]*?^    end function`, 'm'));
+    assert.ok(match, `Missing seerrHomeRows.${name}`);
+    source += '\n' + match[0];
+}
+source += '\nend namespace\n';
+source += '\n' + await readFile('test/seerr-home-rows.bs', 'utf8');
 source += '\n' + (await readFile('source/utils/seerrRequestRules.bs', 'utf8')).replace(/^import .*$/gm, '');
 source += '\n' + await readFile('test/seerr-requests.bs', 'utf8');
 source += '\n' + (await readFile('source/utils/messageMarkdown.bs', 'utf8')).replace(/^import .*$/gm, '');
@@ -835,7 +847,8 @@ for await (const file of glob('{components,source}/**/*.{bs,xml}')) {
         if (/\bsize=/.test(tag)) continue;
         const id = tag.match(/\bid="([^"]+)"/)?.[1];
         assert.ok(id, `${file}: a ScreenMask with no size has an id, so its code can size it`);
-        const script = await readFile(file.replace(/\.xml$/, '.bs'), 'utf8');
+        // HomeBackdrop has no script, its hosts size it through homeRowStack.bs
+        const script = await readFile(file.endsWith('HomeBackdrop.xml') ? 'components/home/homeRowStack.bs' : file.replace(/\.xml$/, '.bs'), 'utf8');
         const lookup = `m.top.findNode("${id}")`;
         const names = [lookup, ...[...script.matchAll(/([\w.]+) = m\.top\.findNode\("([^"]+)"\)/g)].filter((match) => match[2] === id).map((match) => match[1])];
         assert.ok(names.some((name) => script.includes(`${name}.size =`)), `${file}: ${id} is given a size`);
@@ -1148,7 +1161,7 @@ assert.match(watchingNowRows.match(/sub onWatchingNowRefreshFired\([^]*?end sub/
 assert.match(watchingNowRows.match(/sub onWatchingNowRefreshFired\([^]*?end sub/)[0], /activeScene\.isSubType\("VideoPlayerView"\) then return/, 'The watching now refresh waits out the video player, as in Core');
 assert.match(watchingNowRows.match(/sub updateCustomDynamicRowItems\([^]*?end sub/)[0], /if homeRowIndexById\(rowId\) >= 0\s+finishIfAllRowsIn\(\)\s+return/, 'A failed or empty refresh keeps the watching now cards up, as in Core');
 assert.match(loadItemsSource.match(/function loadWatchingNowRow\([^]*?end function/)[0], /customRowCard\(item, \{\}\)/, 'Watching now cards are outside titles, as in Core');
-assert.match(await readFile('components/home/Home.xml', 'utf8'), /rowTitleComponentName="HomeRowTitle"/, 'Home rows draw their titles with the row title component');
+assert.match(await readFile('components/home/HomeRows.bs', 'utf8'), /m\.top\.rowTitleComponentName = "HomeRowTitle"/, 'Home rows draw their titles with the row title component');
 assert.match(await readFile('source/utils/misc.bs', 'utf8'), /if isSeerrFilterRow\(rowId\) or inArray\(\["mdblist_watching_now", "watch_parties", "studios", "audio", "resumeaudio"\], rowId\) then return false/, 'Watching now keeps its wide cards in modern rows, as do Watch Parties, Seerr\'s browse rows, Studios and audio rows');
 assert.match((await readFile('components/settings/settings.bs', 'utf8')).match(/sub dismissPanel\([^]*?end sub/)[0], /if m\.homeRowsSwitched = true[^]*?behind\.callFunc\("reload"\)/, 'Closing settings reloads Home after a row is switched on or off');
 process.stdout.write('PASS: watching now row wiring (15 checks)\n');
@@ -1514,13 +1527,25 @@ assert.match(settingsPing, /pluginInfo = moonfinPlugin\.InfoFromPing\(result, di
 assert.doesNotMatch(settingsPing, /tmdbAvailable:/, 'The connection test has no hand built copy of the record to fall behind');
 assert.match(await readFile('components/tasks/PluginPingTask.bs', 'utf8'), /result\.addReplace\("seerrDisplayName", moonfinPlugin\.SeerrDisplayName\(\)\)/, 'The connection test keeps the Seerr name');
 
-// Discover follows the home rows style, and its modern card leads with the plugin's thumb
+// Discover is Home's rows fed its own row list, so its rows, cards, backdrop and details are Home's
 const discoverSource = await readFile('components/seerr/SeerrDiscoveryScreen.bs', 'utf8');
-assert.match(discoverSource, /m\.modernRows = isModernHomeRows\(\)\s+m\.modernFocusCard = m\.top\.findNode\("modernFocusCard"\)/, 'Discover reads the home rows style');
-assert.match(discoverSource, /if m\.modernRows then applyModernLayout\(\)/, 'Only modern rows change Discover\'s layout');
-assert.match(discoverSource.match(/function discoverCardUris\([^]*?end function/)[0], /TmdbThumbURL\(item\.mediaType, item\.tmdbId\)[^]*?\[item\.backdropUrl, item\.hdPosterUrl\]/, 'The card tries the thumb, then the backdrop, then the poster');
-assert.match(discoverSource, /details\.mediaType = entry\.mediaType/, 'A request card takes its media type from the request');
-assert.match(await readFile('components/seerr/SeerrDiscoveryScreen.xml', 'utf8'), /<ModernFocusCard id="modernFocusCard"/, 'Discover hosts the shared card');
+const discoverXml = await readFile('components/seerr/SeerrDiscoveryScreen.xml', 'utf8');
+assert.match(discoverSource, /^import "pkg:\/components\/home\/homeRowStack\.bs"$/m, 'Discover runs Home\'s row code in its own scope');
+assert.match(discoverSource.match(/sub init\(\)[^]*?end sub/)[0], /^\s+rowStackInit\(\)/m, 'and sets it up first');
+for (const node of ['<HomeBackdrop id="homeBackdrop"', '<HomeRowDetails id="detailsSection"', '<HomeRows id="homeRows"', '<ModernFocusCard id="modernFocusCard"', '<Timer id="previewTimer"']) assert.ok(discoverXml.includes(node), `Discover hosts ${node.slice(1)}`);
+assert.match(discoverSource.match(/sub onSlidersLoaded\([^]*?end sub/)[0], /rowIds = seerrHomeRows\.DiscoverRowIds\(\)[^]*?rowIds\.push\(seerrSliders\.RowId\(slider\.id, slider\.type\)\)[^]*?m\.homeRows\.rowIds = rowIds/, 'Discover\'s rows come before the admin\'s sliders');
+assert.match(loadItemsSource, /info = record\.media\s+mediaType = record\.type/, 'A request card takes its media type from the request');
+assert.match(loadItemsSource.match(/^function seerrShortcutRow\([^]*?^end function/m)[0], /for each item in seerrHomeRows\.Kept\(response\.results, false, seerrBlocksNsfw\(\)\)/, 'The shortcut tiles only borrow stills from titles the Trending row shows, so a blocked title\'s never fronts one');
+const seerrListBranch = loadItemsSource.match(/^    if source = "seerr"[^]*?^    else$/m)[0];
+assert.match(seerrListBranch, /endpoint = "\/api\/v1\/request"\s+queryParams = \{ take: "20", skip: skipText,/, 'Recent Requests reads the page it is asked for');
+assert.match(seerrListBranch, /endpoint = "\/api\/v1\/media"\s+queryParams = \{ filter: "allavailable", sort: "mediaAdded", take: "20", skip: skipText \}/, 'and so does Recently Added');
+assert.match(seerrListBranch, /endpoint = "\/api\/v1\/discover\/watchlist"\s+queryParams = \{ page: pageText \}/, 'and the watchlist');
+assert.match(seerrListBranch, /queryParams\["requestedBy"\] = requestedBy\.ToStr\(\)/, 'Recent Requests sends requestedBy with its case, which a dotted key loses on the device');
+assert.match(seerrListBranch, /m\.top\.totalPages = seerrPageCount\(response\)/, 'Every Seerr list row says how many pages it has, so Home reads on through them');
+assert.match((await readFile('components/home/HomeRows.bs', 'utf8')).match(/^sub loadMoreSeerr\([^]*?^end sub/m)[0], /task\.additionalData = paging\.additionalData/, 'A plugin row\'s next page keeps the settings that make it a Seerr list');
+assert.match(discoverSource.match(/sub OnScreenClosed\([^]*?end sub/)[0], /m\.slidersTask\.unobserveField\("response"\)[^]*?m\.badgeTask\.unobserveField\("response"\)[^]*?rowStackRelease\(\)/, 'Closing Discover drops a slider list or badge count still on its way before letting the rows go');
+assert.match((await readFile('components/home/homeRowStack.bs', 'utf8')).match(/^sub rowStackRelease\([^]*?^end sub/m)[0], /releaseRows[^]*?clearHomeRatings\(\)[^]*?unobserveFieldScoped\("fire"\)[^]*?m\.outsideDetailsTask\.unobserveFieldScoped\("answer"\)/, 'and the row stack stops its ratings wait and lets go of the timers and lookups that watch the screen');
+assert.match(discoverSource.match(/sub init\(\)[^]*?end sub/)[0], /m\.top\.optionsAvailable = false/, 'Options on Discover does nothing, as on Home\'s Seerr cards, rather than reach for an options panel the screen lacks');
 assert.match(await readFile('components/home/Home.xml', 'utf8'), /<ModernFocusCard id="modernFocusCard" translation="\[111, 225\]"/, 'Home hosts the shared card where its own used to be');
 
 // Settings are stored flat, so a dotted path that splits the key never finds Prefer Thumbnails
@@ -1533,10 +1558,11 @@ assert.match(homeRowsSource.match(/sub layOutRow\([^]*?end sub/)[0], /imageType 
 assert.match(homeRowsSource.match(/sub layOutRow\([^]*?end sub/)[0], /row\.modernCards = modern and not musicRow and useModernCardsForRow\(rowId\)/, 'Music rows keep square cards that never widen in Modern');
 assert.match(homeRowsSource.match(/sub setRowItemSize\([^]*?end sub/)[0], /heights\.push\(ROW_TITLE_BAND \+ room \+ row\.cursorSize\[1\]\)[^]*?if FormatJson\(heights\) <> FormatJson\(m\.top\.rowHeights\) then m\.top\.rowHeights = heights/, 'and each row is as tall as its tallest card, written only when it changes');
 assert.match(await readFile('components/home/HomeItem.bs', 'utf8'), /isStringEqual\(itemData\.type, ItemType\.EPISODE\) and not prefersThumbnails\(\) then wide\.Reverse\(\)/, 'Prefer Thumbnails picks an episode\'s own image over its series\' art');
+assert.match((await readFile('components/home/HomeItem.bs', 'utf8')).match(/^function isBrowseTile\(\)[^]*?^end function/m)[0], /if itemType <> "seerrbrowse" then return false[^]*?return browseType = "studio" or browseType = "network"/, 'Only studio and network tiles sit as logos, and genre and shortcut tiles fill the card with their backdrop');
 const homeData = await readFile('components/data/HomeData.bs', 'utf8');
 assert.match(homeData, /sub setTitledThumb\([^]*?m\.top\.thumbnailURL = thumbUrl\s+m\.top\.widePosterURL = thumbUrl/, 'The titled thumb leads a card\'s wide art');
 assert.doesNotMatch(homeData.match(/sub setTitledThumb\([^]*?end sub/)[0], /backdropURL/, 'The page behind a card keeps the plain backdrop');
-process.stdout.write('PASS: tmdb thumbs wiring (18 checks)\n');
+process.stdout.write('PASS: tmdb thumbs wiring (32 checks)\n');
 
 // The focused card's preview: the mode and the audio switch sit under Home Screen for modern rows
 // and sync with the plugin, every way off the screen stops it, the controller never reports
@@ -1560,13 +1586,15 @@ for (const name of ['Media Preview', 'Preview Audio', 'Trailer Preview', 'Off'])
 const previewDescription = previewSettings.match(/"description": "([^"]*)",\s+"settingName": "ui\.home\.mediaPreviewMode"/)[1];
 assert.ok(previewStrings.includes(`<source>${previewDescription}</source>`), 'The Media Preview description is translated');
 const previewHome = await readFile('components/home/Home.bs', 'utf8');
-assert.match(previewHome, /^import "pkg:\/components\/home\/modernPreview\.bs"$/m, 'Home runs the preview controller in its own scope');
+const previewStack = await readFile('components/home/homeRowStack.bs', 'utf8');
+assert.match(previewHome, /^import "pkg:\/components\/home\/homeRowStack\.bs"$/m, 'Home runs the row code in its own scope');
+assert.match(previewStack, /^import "pkg:\/components\/home\/modernPreview\.bs"$/m, 'and the row code brings the preview controller');
 assert.match(previewHome.match(/sub OnScreenHidden\([^]*?end sub/)[0], /stopPreview\(\)/, 'A screen pushed over Home stops the preview');
-assert.match(previewHome.match(/sub hideModernFocusCard\([^]*?end sub/)[0], /^\s*stopPreview\(\)/m, 'Taking the card down stops the preview first');
-assert.match(previewHome.match(/sub onHomeRowsFocusChanged\([^]*?end sub/)[0], /if not m\.homeRows\.isInFocusChain\(\)\s+stopPreview\(\)\s+stopHomeThemeMusic\(\)\s+return/, 'Focus leaving the rows stops the preview and the theme song');
+assert.match(previewStack.match(/sub hideModernFocusCard\([^]*?end sub/)[0], /^\s*stopPreview\(\)/m, 'Taking the card down stops the preview first');
+assert.match(previewStack.match(/sub onRowsFocusChanged\([^]*?end sub/)[0], /if not m\.homeRows\.isInFocusChain\(\)\s+stopPreview\(\)\s+stopHomeThemeMusic\(\)\s+return/, 'Focus leaving the rows stops the preview and the theme song');
 assert.match(previewHome.match(/sub OnScreenHidden\([^]*?end sub/)[0], /stopPreview\(\)\s+stopHomeThemeMusic\(\)/, 'A screen pushed over Home stops the theme song after the preview, so a preview stopping there leaves nothing queued');
-assert.match(previewHome.match(/sub onThemeMusicTimer\([^]*?end sub/)[0], /m\.previewPhase = "idle" and get_user_setting_bool\("playback\.thememusic\.homeRows", false\) and isThemeMusicEnabled\(\)/, 'A theme song on Home waits for its setting and for any preview');
-assert.match(previewHome.match(/sub onItemDetailsLoaded\([^]*?end sub/)[0], /m\.previewDetails = json/, 'The details a card already fetched feed its preview');
+assert.match(previewStack.match(/sub onThemeMusicTimer\([^]*?end sub/)[0], /m\.previewPhase = "idle" and get_user_setting_bool\("playback\.thememusic\.homeRows", false\) and isThemeMusicEnabled\(\)/, 'A theme song on Home waits for its setting and for any preview');
+assert.match(previewStack.match(/sub onItemDetailsLoaded\([^]*?end sub/)[0], /m\.previewDetails = json/, 'The details a card already fetched feed its preview');
 const previewController = await readFile('components/home/modernPreview.bs', 'utf8');
 assert.match(await readFile('components/home/Home.bs', 'utf8'), /observeFieldScoped\("settingsOpen", "onSettingsOpen"\)[^]*?sub onSettingsOpen\(\)\s+onPreviewSettingsOpen\(\)/, 'Home watches the settings overlay');
 assert.match(previewController.match(/sub onPreviewSettingsOpen\([^]*?end sub/)[0], /settingsOpen = true[^]*?stopPreview\(\)/, 'Opening settings stops the preview');
@@ -1574,15 +1602,19 @@ assert.match(previewController.match(/sub onHomeRowsQuickPlay\([^]*?end sub/)[0]
 assert.match(previewController.match(/sub playPreview\([^]*?end sub/)[0], /^\s+stopHomeThemeMusic\(\)\s+content = CreateObject/m, 'The theme song lets go of the media pipeline before a preview makes its Video');
 assert.doesNotMatch(previewController, /playstateTask|Sessions\/Playing/, 'A preview never reports playback');
 assert.match(previewController.match(/sub previewOnFocus\([^]*?end sub/)[0], /mode = homePreview\.Mode\(m\.global\.session\.user\.settings\)\s+if itemId = "" or itemId = m\.previewUnavailableId or mode = "off"/, 'A card asks the mode helper whether anything plays');
-assert.doesNotMatch(previewController + previewHome, /episodePreviewEnabled/, 'Nothing reads the old switch on its own');
-assert.match(previewController.match(/sub onPreviewAnswer\([^]*?end sub/)[0], /else if isValidAndNotEmpty\(answer\.videoId\)\s+m\.previewTask = CreateObject\("roSGNode", "TrailerPreviewTask"\)\s+m\.previewTask\.request = \{ requestId: m\.previewRequestId, videoId: answer\.videoId, index: 0, captions: false \}/, 'A YouTube trailer is resolved by the media bar\'s trailer task');
+assert.doesNotMatch(previewController + previewHome + previewStack, /episodePreviewEnabled/, 'Nothing reads the old switch on its own');
+assert.match(previewController.match(/sub onPreviewAnswer\([^]*?end sub/)[0], /else if isValidAndNotEmpty\(answer\.videoId\)\s+lookUpTrailer\(answer\.videoId\)/, 'An answer naming a YouTube trailer looks it up');
+assert.match(previewController.match(/sub lookUpTrailer\([^]*?end sub/)[0], /m\.previewTask = CreateObject\("roSGNode", "TrailerPreviewTask"\)\s+m\.previewTask\.request = \{ requestId: m\.previewRequestId, videoId: videoId, index: 0, captions: false \}/, 'A YouTube trailer is resolved by the media bar\'s trailer task');
 assert.match(previewController.match(/sub startPreviewFrom\([^]*?end sub/)[0], /start = 0\s+if m\.previewMode <> "trailer" then start = homePreview\.StartSeconds/, 'A trailer starts from the top');
 assert.match(previewController.match(/sub onPreviewPosition\([^]*?end sub/)[0], /if m\.previewVideo\.position <= m\.previewMovedFrom then return\s+m\.previewPhase = "playing"\s+playCap = homePreview\.PlayCapSeconds\(m\.previewMode\)\s+if playCap > 0\s+startPreviewTimer\(playCap\)\s+else\s+m\.previewTimer\.control = "stop"\s+end if\s+m\.modernFocusCard\.callFunc\("revealPreview"\)/, 'The card only shows the video once its position moves, and only a clip has a cap');
 assert.match(previewController.match(/sub previewOnFocus\([^]*?end sub/)[0], /if isValid\(homePreview\.OutsideTrailerQuery\(item\.json\)\)\s+mode = "trailer"\s+else if not homePreview\.IsLibraryItem\(item\.json\)/, 'An outside title plays its trailer in either mode');
-assert.match(previewController.match(/sub onPreviewDwell\([^]*?end sub/)[0], /if isValid\(outsideQuery\)\s+request = \{ requestId: m\.previewRequestId, details: outsideQuery \}/, 'An outside title asks for its details and nothing else');
+assert.match(previewController.match(/sub onPreviewDwell\([^]*?end sub/)[0], /if isValid\(outsideQuery\)[^]*?m\.previewOutsideKey = homePreview\.DetailsKey\(outsideQuery\)\s+fetchOutsideDetails\(outsideQuery\)\s+return/, 'An outside title asks for its details and nothing else, through the fetch the details above the rows use');
 const previewTaskSource = await readFile('components/home/HomePreviewTask.bs', 'utf8');
-assert.match(previewTaskSource.match(/sub resolveTrailer\([^]*?end sub/)[0], /^\s+if isValid\(request\.details\)\s+resolveOutsideTrailer\(request\.details, answer\)\s+return\s+end if/m, 'An outside title skips every server item lookup');
-assert.match(previewTaskSource.match(/sub resolveOutsideTrailer\([^]*?end sub/)[0], /if not moonfinPlugin\.AreTmdbDetailsSupported\(\) then return\s+found = homePreview\.DetailsTrailerSource\(requestResponse\(APIRequest\("\/Moonfin\/Tmdb\/Details", query\)/, 'The trailer comes from the plugin\'s TMDB details, only where the plugin offers them');
+assert.match(previewTaskSource.match(/sub execute\([^]*?end sub/)[0], /else if m\.top\.action = "details"\s+loadOutsideDetails\(request, answer\)/, 'An outside title skips every server item lookup');
+assert.match(previewTaskSource.match(/sub loadOutsideDetails\([^]*?end sub/)[0], /requestResponse\(APIRequest\("\/Moonfin\/Tmdb\/Details", request\.query\)/, 'The trailer and the details come from the plugin\'s TMDB details');
+assert.match(previewStack.match(/sub fetchOutsideDetails\([^]*?end sub/)[0], /if not m\.outsideDetails\.DoesExist\(key\) and moonfinPlugin\.AreTmdbDetailsSupported\(\)\s+if m\.outsideDetailsKey = key then return/, 'A title is asked about once, only where the plugin offers TMDB details, and a preview waits on a lookup already under way');
+assert.match(previewStack.match(/sub queueOutsideDetails\([^]*?end sub/)[0], /if not m\.homeRowInfoOverlay and not \(m\.focusedCarousel and isValid\(m\.focusedCarouselPanel\)\) then return[^]*?StartRatingsDebounce\(m\.outsideSettle, "onOutsideSettled"\)/, 'An outside title\'s details wait for focus to settle, and only where the details or a Carousel panel show');
+assert.match(previewStack.match(/sub outsideDetailsReady\([^]*?end sub/)[0], /m\.focusedOutside\.key = key/, 'Details for a card focus has left are dropped');
 assert.doesNotMatch(previewController.match(/sub onPreviewVideoState\([^]*?end sub/)[0], /revealPreview/, 'The playing state alone never reveals the video');
 assert.match(await readFile('components/home/Home.xml', 'utf8'), /<Timer id="previewTimer"/, 'Home carries the preview timer');
 const previewCard = await readFile('components/home/ModernFocusCard.xml', 'utf8');
@@ -1591,7 +1623,9 @@ assert.doesNotMatch(previewCard, /scale="\[-/, 'The corners turn rather than mir
 for (const name of ['mountPreview', 'revealPreview', 'unmountPreview']) assert.match(previewCard, new RegExp(`<function name="${name}"`), `The card offers ${name}`);
 const previewCardSource = await readFile('components/home/ModernFocusCard.bs', 'utf8');
 assert.match(previewCardSource.match(/^sub hideCard\(\)[^]*?^end sub/m)[0], /^\s*unmountPreview\(\)/m, 'Hiding the card takes the preview down first');
-assert.doesNotMatch(await readFile('components/seerr/SeerrDiscoveryScreen.bs', 'utf8'), /mountPreview/, 'Discover never mounts a preview');
+assert.match(previewCardSource.match(/^sub reflow\([^]*?^end sub/m)[0], /m\.reflowRow\.isSameNode\(row\)[^]*?resetRowReflow\(\)[^]*?m\.reflowRow = row/, 'The card moves aside the cards of the row it holds, wherever a late row has pushed it');
+assert.match(homeRowsSource.match(/^sub flushPendingRows\(\)[^]*?^end sub/m)[0], /focusedRow = m\.top\.content\.getChild\(focused\[0\]\)[^]*?isSameNode\(focusedRow\)[^]*?m\.top\.jumpToRowItem = \[i, focused\[1\]\]/, 'A row that loads above the focused one leaves the viewer on their row');
+assert.match(discoverSource.match(/sub OnScreenHidden\([^]*?end sub/)[0], /stopPreview\(\)/, 'Discover previews outside titles as Home does, and a screen pushed over it stops the preview');
 const corner = await readFile('images/previewCorner.webp');
 assert.ok(hasAlpha(corner, 'images/previewCorner.webp'), 'The corner piece keeps its transparency where the device reads it');
 // A lossless WebP packs its width and height, less one, into 14 bits each after the signature
@@ -1599,7 +1633,7 @@ const cornerBits = corner.readUInt32LE(21);
 assert.equal((cornerBits & 0x3fff) + 1, 8, 'The corner piece is 8 wide');
 assert.equal(((cornerBits >>> 14) & 0x3fff) + 1, 8, 'The corner piece is 8 high');
 assert.ok(corner.length < 1024, 'The corner piece is small');
-process.stdout.write('PASS: home preview wiring (47 checks)\n');
+process.stdout.write('PASS: home preview wiring (54 checks)\n');
 
 // The Home Screen Backdrop is a choice of off, full screen, corner or top that writes the old
 // switch too, and Home reads both through one helper
@@ -1608,9 +1642,9 @@ assert.doesNotMatch(previewSettings, /"settingName": "ui\.home\.showBackdrop"/, 
 assert.match(settingsSyncSource, /\{ pluginKey: "homeBackdropEnabled", rokuKey: "ui\.home\.showBackdrop", type: "bool" \}/, 'The backdrop switch syncs with the plugin');
 assert.match(settingsSyncSource, /\{ pluginKey: "homeBackdropStyle", rokuKey: "ui\.home\.backdropStyle", type: "direct" \}/, 'The backdrop style syncs with the plugin');
 assert.equal((previewSettingsScreen.match(/"ui\.home\.backdropStyle"\) then (?:currentValue|selectedValue) = getHomeBackdropStyle\(m\.global\.session\.user\.settings\)/g) ?? []).length, 2, 'The row and the picker show the style Home draws');
-assert.doesNotMatch(previewHome, /"ui\.home\.showBackdrop"/, 'Home never reads the old backdrop switch on its own');
-assert.match(previewHome, /maskUri = "pkg:\/images\/backdropCornerMask\.png"/, 'The corner backdrop fades out through its mask');
-assert.match(previewHome, /maskUri = "pkg:\/images\/backdropTopMask\.webp"/, 'The top backdrop fades out through its mask');
+assert.doesNotMatch(previewHome + previewStack, /"ui\.home\.showBackdrop"/, 'Home never reads the old backdrop switch on its own');
+assert.match(previewStack, /maskUri = "pkg:\/images\/backdropCornerMask\.png"/, 'The corner backdrop fades out through its mask');
+assert.match(previewStack, /maskUri = "pkg:\/images\/backdropTopMask\.webp"/, 'The top backdrop fades out through its mask');
 for (const name of ['Full Screen', 'Corner', 'Top']) assert.match(previewStrings, new RegExp(`<source>${name}</source>`), `${name} is translated`);
 // The settings preview draws the style behind its rows through Home's helper and masks, and draws a tried style with its switch
 assert.ok(previewTable.includes('"ui.home.backdropStyle": "home"') && previewTable.includes('"ui.home.showBackdrop": "home"'), 'The backdrop style and its switch show on the Home preview');
@@ -1704,36 +1738,39 @@ assert.match(syncFunction('PullFromServer'), /if not isValid\(pluginValue\) then
 const ratingsSettingsScreen = await readFile('components/settings/settings.bs', 'utf8');
 assert.match(ratingsSettingsScreen, /homeChildren\.push\(settingsSection\("Ratings"\)\)\s+homeChildren\.Append\(homeRatings\)/, 'Home Screen has a Ratings section');
 assert.match(ratingsSettingsScreen, /isStringEqual\(selectedItem\.type, "ratingSources"\)\s+openEditor\("ratingSources", selectedItem\)/, 'Every Rating Sources row opens the editor');
-for (const [file, scope] of [['components/home/Home.bs', 'home'], ['components/home/MediaBar.bs', 'mediaBar'], ['components/home/GalleryItem.bs', 'mediaBar']]) {
+for (const [file, scope] of [['components/home/homeRowStack.bs', 'home'], ['components/home/MediaBar.bs', 'mediaBar'], ['components/home/GalleryItem.bs', 'mediaBar']]) {
     const text = await readFile(file, 'utf8');
     assert.doesNotMatch(text, /IsRatingsEnabled\(\)|IsEpisodeRatingsEnabled\(\)|IsRatingSourceEnabled\("\w+"\)|plugin\.mdblist|plugin\.tmdb\.episodeRatings/, `${file} never reads the global ratings settings`);
     assert.match(text, new RegExp(`StyleRatingsRow\\([^,]+, "${scope}"\\)`), `${file} styles its ratings from its own settings`);
 }
-assert.match(await readFile('components/home/Home.bs', 'utf8'), /m\.homeRatingsTask\.scope = "home"/, 'Home asks for its own sources');
+assert.match(await readFile('components/home/homeRowStack.bs', 'utf8'), /m\.homeRatingsTask\.scope = "home"/, 'Home asks for its own sources');
 assert.match(await readFile('components/home/MediaBar.bs', 'utf8'), /m\.mediaBarRatingsTask\.scope = "mediaBar"/, 'The media bar asks for its own sources');
 assert.match(await readFile('components/tasks/FetchRatingsTask.bs', 'utf8'), /data: moonfinPlugin\.BuildDisplayRatings\(fetched, scope\)/, 'The cache keeps what the plugin sent, and each surface picks its own sources from it');
+assert.match(await readFile('components/tasks/FetchRatingsTask.bs', 'utf8'), /if isValid\(itemData\.SeerrMediaType\) and not inArray\(\["movie", "tv"\], itemData\.SeerrMediaType\) then itemType = ""/, 'A Seerr person or collection card is never rated as the movie with its number');
 process.stdout.write('PASS: ratings settings per surface wiring\n');
 
 // The classic info area takes 320 from y 120 and ends above the rows at 450, with the overview's
 // three lines 36 apart, and classic cards carry a second line of text, so their rows are taller
 const classicHomeXml = await readFile('components/home/Home.xml', 'utf8');
 const classicHomeSource = await readFile('components/home/Home.bs', 'utf8');
-assert.match(classicHomeXml, /<Group id="detailsSection" translation="\[111, 120\]">/, 'The info area starts below the top nav');
-const overviewTop = Number(classicHomeSource.match(/const OVERVIEW_TOP = (\d+)/)[1]);
-const overviewLine = Number(classicHomeSource.match(/const OVERVIEW_LINE_HEIGHT = (\d+)/)[1]);
+const classicStackSource = await readFile('components/home/homeRowStack.bs', 'utf8');
+const classicDetailsXml = await readFile('components/home/HomeRowDetails.xml', 'utf8');
+assert.match(classicHomeXml, /<HomeRowDetails id="detailsSection" translation="\[111, 120\]" \/>/, 'The info area starts below the top nav');
+const overviewTop = Number(classicStackSource.match(/const OVERVIEW_TOP = (\d+)/)[1]);
+const overviewLine = Number(classicStackSource.match(/const OVERVIEW_LINE_HEIGHT = (\d+)/)[1]);
 assert.equal(120 + overviewTop + 3 * overviewLine, 440, 'Three overview lines end above the rows');
-assert.match(classicHomeSource, /m\.homeRows\.translation = \[homeRowsLeft\(\), m\.homeRowInfoOverlay \? 450 : 170\]/, 'The rows stay at 450 under the info area, and sit higher without it');
+assert.match(classicStackSource, /m\.homeRows\.translation = \[homeRowsLeft\(\), m\.homeRowInfoOverlay \? 450 : 170\]/, 'The rows stay at 450 under the info area, and sit higher without it');
 // Growing classic cards keep a margin left of the focused card inside the list, so the list moves
 // left by it and the cards stay at 111
-assert.match(classicHomeSource, /if m\.homeRows\.growsCards then return 111 - homeCards\.GROW_MARGIN\n    return 111/, 'The rows start left of the cards by the growth margin');
-assert.match(classicHomeSource, /m\.detailsSection\.visible = m\.homeRowInfoOverlay/, 'The info area shows only while Home Row Info Overlay is on');
+assert.match(classicStackSource, /if m\.homeRows\.growsCards then return 111 - homeCards\.GROW_MARGIN\n    return 111/, 'The rows start left of the cards by the growth margin');
+assert.match(classicStackSource, /m\.detailsSection\.visible = m\.homeRowInfoOverlay/, 'The info area shows only while Home Row Info Overlay is on');
 assert.match(await readFile('source/utils/misc.bs', 'utf8'), /function showsHomeRowInfoOverlay\(\) as boolean\s+if isModernHomeRows\(\) then return false\s+return get_user_setting_bool\("ui\.home\.rowInfoOverlay", true\)/, 'Only Classic rows show the info area, and it is on until turned off');
 assert.match(await readFile('settings/settings.json', 'utf8'), /"title": "Home Row Info Overlay",\s+"description": "Show title and metadata when browsing home rows",\s+"settingName": "ui\.home\.rowInfoOverlay",\s+"glyph": "info_outline",\s+"requires": "setting:ui\.home\.rowsStyle=v1",\s+"type": "bool",\s+"default": "true"/, 'Home Row Info Overlay is offered with Classic rows and starts on, as in Core');
 assert.match(await readFile('source/utils/settingsSync.bs', 'utf8'), /pluginKey: "homeRowInfoOverlay", rokuKey: "ui\.home\.rowInfoOverlay", type: "bool"/, 'Home Row Info Overlay syncs with the plugin under the key Core and Smart-TV use');
 for (const text of ['Home Row Info Overlay', 'Show title and metadata when browsing home rows']) assert.ok(previewStrings.includes(`<source>${text}</source>`), `${text} is translated`);
 assert.match(classicHomeSource.match(/sub reload\(\)[^]*?end sub/)[0], /if not m\.modernHomeRows and m\.homeRowInfoOverlay <> get_user_setting_bool\("ui\.home\.rowInfoOverlay", true\)\s+m\.homeRowInfoOverlay = not m\.homeRowInfoOverlay\s+if isValid\(m\.mediaBar\) and not m\.mediaBar\.visible then applyMediaBarLayout\(false\)/, 'Turning Home Row Info Overlay on or off in Settings lays the Classic rows out again when Settings closes');
 assert.match(await readFile('components/home/HomeRows.bs', 'utf8'), /const CLASSIC_CAPTION_ROOM = 118\s+const MODERN_CAPTION_ROOM = 123\s+const MODERN_INFO_ROOM = 292/, 'Rows keep room under the cards for three caption lines, and Modern rows for the focused card\'s details');
-assert.match(classicHomeXml, /<RatingsRow id="homeRatings"[^>]*singleLine="true"/, 'Home shows its ratings as single line chips');
+assert.match(classicDetailsXml, /<RatingsRow id="homeRatings"[^>]*singleLine="true"/, 'Home shows its ratings as single line chips');
 process.stdout.write('PASS: classic home info area wiring\n');
 
 // Home and the media bar
@@ -1856,7 +1893,7 @@ assert.match(syncWiring, /if not homeRowLayout\.IsSliderRow\(id\) then order\.pu
 process.stdout.write('PASS: home and media bar wiring\n');
 
 // Seerr requests
-assert.match(await readFile('components/home/LoadItemsTask.bs', 'utf8'), /if endpoint = "\/api\/v1\/media" then found = hydrateRecentlyAdded\(found\)/, 'Recently Added cards take their titles and art from the details');
+assert.match(await readFile('components/home/LoadItemsTask.bs', 'utf8'), /if ownTitles then found = hydrateSeerrRecords\(found, endpoint = "\/api\/v1\/request"\)/, 'Recently Added, request and watchlist cards take their titles and art from the details');
 const seasonDetailsWiring = await readFile('components/tvshows/SeasonDetails.bs', 'utf8');
 assert.match(seasonDetailsWiring, /loadSeerrBlock\(json\)/, 'A season page looks its series up in Seerr');
 assert.match(seasonDetailsWiring, /if Left\(action, 5\) = "seerr"/, 'and hands its Seerr buttons to the request flow');
@@ -1877,7 +1914,6 @@ const browseWiring = await readFile('components/seerr/SeerrGenreBrowseScreen.bs'
 assert.match(browseWiring, /const SEERR_POSTER_SIZE_SETTING = "ui\.seerr\.posterSize"/, 'The browse screen keeps a poster size of its own');
 assert.doesNotMatch(syncWiring, /ui\.seerr\.posterSize/, 'and it stays on the device');
 assert.match(browseWiring, /libraryCard\.PosterSize\(get_user_setting\(SEERR_POSTER_SIZE_SETTING\), library\)/, 'It follows the library size until one is picked');
-assert.match(discoverSource, /posterSize = libraryCard\.PosterSize\(invalid, get_user_setting\("ui\.posterSize"\)\)/, 'Discover follows the account\'s poster size, with Grandparents drawn as Extra Large');
 assert.match(await readFile('source/utils/seerrButtons.bs', 'utf8'), /function CollectionRequestable\([^]*?if not CanRequestMovies\(permissions\) then return false[^]*?seerrRequestRules\.PartRequestable\(part, false\)/, 'Request Collection only shows when a film can still be asked for');
 assert.doesNotMatch(browseWiring, /collection/i, 'and a collection opens on the details page rather than the browse screen');
 assert.match(browseWiring, /"sortBy": sortValue\(\)/, 'Browse quotes sortBy, since a bare key reaches Seerr lowercased on the device');

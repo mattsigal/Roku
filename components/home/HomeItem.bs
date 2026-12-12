@@ -1,6 +1,7 @@
 import "pkg:/components/anime/animeMarkerWatch.bs"
 import "pkg:/components/posterLabels/posterLabelsDraw.bs"
 import "pkg:/components/recordings/incompleteRecordingWatch.bs"
+import "pkg:/components/seerr/mediaTypeBadgeDraw.bs"
 import "pkg:/source/api/baserequest.bs"
 import "pkg:/source/api/Image.bs"
 import "pkg:/source/enums/ColorPalette.bs"
@@ -269,6 +270,9 @@ sub itemContentChanged()
     ' and the marks along the top edge drop below it.
     m.seerrStatusMark = drawSeerrStatus(m.seerrStatusMark, m.itemPoster, seerrCardStatus(itemData), width)
     seerrInset = seerrStatusInset(m.seerrStatusMark)
+    mediaType = ""
+    if isValid(parentRow) and parentRow.typeBadges = true then mediaType = mediaTypeBadgeKind(json)
+    m.typeBadge = drawMediaTypeBadge(m.typeBadge, m.itemPoster, mediaType, m.seerrStatusMark)
 
     ' Reposition played indicator to top-right corner of poster
     if isValid(m.playedIndicator)
@@ -399,7 +403,7 @@ sub itemContentChanged()
     end if
 
     if itemDataType = "seerrbrowse" or itemDataType = "seerrshortcut"
-        displayBrowseTileInfo(itemData)
+        if isBrowseTile() then displayBrowseTileInfo(itemData) else displayArtTileInfo(itemData)
         return
     end if
 
@@ -582,13 +586,15 @@ function outsideCardBackdrop() as string
     return chainLookupReturn(m.top.itemContent, "backdropURL", string.EMPTY)
 end function
 
-' A browse tile sizes and grounds its own logo, so the poster handling that crops a poster
-' to fill its card has to leave it alone
+' A logo tile sizes and grounds its own logo, so the poster handling that crops a poster to fill
+' its card has to leave it alone. Genre and shortcut tiles carry a backdrop, which fills the card.
 function isBrowseTile() as boolean
     itemType = LCase(chainLookupReturn(m.top.itemContent, "type", ""))
     if itemType = "studio" then return chainLookupReturn(m.top.itemContent, "json.MoonfinStudioLogo", false) = true
+    if itemType <> "seerrbrowse" then return false
 
-    return itemType = "seerrbrowse" or itemType = "seerrshortcut"
+    browseType = LCase(chainLookupReturn(m.top.itemContent, "json.SeerrBrowseType", ""))
+    return browseType = "studio" or browseType = "network"
 end function
 
 ' A studio Moonbase has a TMDB logo for shows it whole on a faint card. Any other studio shows
@@ -598,7 +604,11 @@ sub displayStudioInfo(itemData as object)
         displayBrowseTileInfo(itemData, STUDIO_LOGO_TILE_BACKGROUND)
         return
     end if
+    displayArtTileInfo(itemData)
+end sub
 
+' A tile that shows its own art filling the card, or its name when it has none
+sub displayArtTileInfo(itemData as object)
     m.itemText.text = itemData.name
     ' A recycled cell may still be set up for a logo tile
     m.itemPoster.loadDisplayMode = "scaleToZoom"
@@ -936,15 +946,20 @@ end sub
 ' the nearest ancestor that says, once it has one.
 function growsCard() as boolean
     if isValid(m.growsCard) then return m.growsCard
+    if not isValid(m.top.getParent()) then return false
+    host = growHost()
+    m.growsCard = isValid(host) and host.growsCards
+    return m.growsCard
+end function
+
+' Looked up each time rather than kept, since a card holding its row list would keep a closed list alive
+function growHost() as object
     host = m.top.getParent()
-    if not isValid(host) then return false
     while isValid(host)
         if host.hasField("growsCards") then exit while
         host = host.getParent()
     end while
-    m.growsCard = isValid(host) and host.growsCards
-    m.growHost = host
-    return m.growsCard
+    return host
 end function
 
 ' A classic row's focused card grows from its bottom edge with its ring, as Core's TV cards do
@@ -967,7 +982,8 @@ sub showGrowth()
     ' list's cursor color as it appears, which Home keeps up to date.
     look = themeChrome.CardLook()
     if amount > 0 and not m.focusRing.visible
-        m.focusRing.blendColor = m.growHost.focusBitmapBlendColor
+        host = growHost()
+        if isValid(host) then m.focusRing.blendColor = host.focusBitmapBlendColor
         m.focusRing.uri = look.ring
     end if
     m.cardGlow = themeChrome.CardGlow(m.artGroup, m.cardGlow, look.glow, 0, 0, width, height, amount)
@@ -1007,11 +1023,19 @@ sub setupModernShiftObserver(itemData as object)
     itemData.observeFieldScoped("modernShift", "onModernShiftChanged")
     m.modernObservedNode = itemData
 
-    ' Apply the current shift instantly (no slide) when the cell is (re)bound
+    ' Apply the current shift instantly (no slide) when the cell is (re)bound. A slide or fade still
+    ' running for the card the cell showed before would otherwise finish over this one.
     shift = itemData.modernShift
     if not isValid(shift) then shift = 0
-    if shift = -1 then shift = 0
+    if isValid(m.modernShiftAnim) then m.modernShiftAnim.control = "stop"
+    opacity = 1.0
+    if shift = -1
+        shift = 0
+        opacity = 0.0
+    end if
     if isValid(m.scaleGroup) then m.scaleGroup.translation = [shift, 0]
+    m.itemPoster.opacity = opacity
+    m.itemText.opacity = opacity
 end sub
 
 ' A row's batched label request can finish after the card has drawn, so the card watches its content

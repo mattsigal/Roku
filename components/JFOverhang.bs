@@ -1038,6 +1038,8 @@ function focusContent() as boolean
     end if
 
     homeRows = scene.findNode("homeRows")
+    ' Seerr Discover hosts Home's rows below its own pills, so Down hands focus back to whatever it had last
+    if isValid(homeRows) and isValidAndNotEmpty(homeRows.rowIds) then homeRows = invalid
     mediaBar = scene.findNode("mediaBar")
 
     if isValid(mediaBar) and isValid(homeRows)

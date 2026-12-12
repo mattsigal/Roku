@@ -12572,5 +12572,30 @@
         <extracomment>Shown next to the Kids Mode player&apos;s progress bar near the end of an episode or movie. Written for a young child</extracomment>
         <translation>Almost done!</translation>
     </message>
+    <message>
+        <source>Media type badges</source>
+        <extracomment>Settings Menu - Title for the Home setting that puts a MOVIE or SERIES label on cards of titles from outside the library</extracomment>
+        <translation>Media type badges</translation>
+    </message>
+    <message>
+        <source>Show MOVIE / SERIES labels on external home-row cards</source>
+        <extracomment>Settings Menu - Description for Media type badges</extracomment>
+        <translation>Show MOVIE / SERIES labels on external home-row cards</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <extracomment>Media type badges option - every row shows the labels</extracomment>
+        <translation>Always</translation>
+    </message>
+    <message>
+        <source>Mixed rows only</source>
+        <extracomment>Media type badges option - only rows with both movies and series show the labels</extracomment>
+        <translation>Mixed rows only</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <extracomment>Media type badges option - no row shows the labels</extracomment>
+        <translation>Never</translation>
+    </message>
 </context>
 </TS>

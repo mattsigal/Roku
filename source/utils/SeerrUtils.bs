@@ -13,10 +13,12 @@ const SEERR_PERMISSION_REQUEST_4K = 1024
 const SEERR_PERMISSION_REQUEST_4K_MOVIE = 2048
 const SEERR_PERMISSION_REQUEST_4K_TV = 4096
 const SEERR_PERMISSION_REQUEST_ADVANCED = 8192
+const SEERR_PERMISSION_REQUEST_VIEW = 16384
 const SEERR_PERMISSION_REQUEST_MOVIE = 262144
 const SEERR_PERMISSION_MANAGE_ISSUES = 1048576
 const SEERR_PERMISSION_VIEW_ISSUES = 2097152
 const SEERR_PERMISSION_CREATE_ISSUES = 4194304
+const SEERR_PERMISSION_RECENT_VIEW = 67108864
 
 ' Check if user has a specific Seerr permission
 ' @param permissions - User's permission bitmask
@@ -945,55 +947,6 @@ function SeerrFormatFloat(value as dynamic, decimals as integer) as string
     return strVal
 end function
 
-' Create a content node for a Seerr genre item
-' Genre items have id, name, and backdrops (array of TMDB backdrop paths)
-function CreateGenreContentNode(genre as object, mediaType as string) as object
-    if genre = invalid then return invalid
-    if genre.id = invalid or genre.name = invalid then return invalid
-
-    node = CreateObject("roSGNode", "ContentNode")
-
-    node.title = genre.name
-
-    ' Store genre ID and media type for navigation
-    node.addField("genreId", "integer", false)
-    node.genreId = genre.id
-
-    node.addField("mediaType", "string", false)
-    node.mediaType = mediaType
-
-    node.addField("isGenre", "boolean", false)
-    node.isGenre = true
-
-    ' Use a random backdrop from the list if available
-    backdrops = genre.backdrops
-    if type(backdrops) = "roArray" and backdrops.count() > 0
-        tmdbUrls = GetTmdbImageBaseUrls()
-
-        ' Pick random backdrop for variety
-        randomIdx = Rnd(backdrops.count()) - 1
-        backdropPath = backdrops[randomIdx]
-
-        if backdropPath <> invalid and backdropPath <> ""
-            ' Use backdrop as poster for genre cards (landscape style)
-            backdropUrl = tmdbUrls.backdropW780 + backdropPath
-            node.hdPosterUrl = backdropUrl
-            node.sdPosterUrl = backdropUrl
-            node.HDGRIDPOSTERURL = backdropUrl
-            node.SDGRIDPOSTERURL = backdropUrl
-            node.addField("posterUrl", "string", false)
-            node.posterUrl = backdropUrl
-            node.url = backdropUrl
-
-            ' Also set as background
-            node.hdBackgroundImageUrl = tmdbUrls.backdropW1280 + backdropPath
-            node.sdBackgroundImageUrl = tmdbUrls.backdropW780 + backdropPath
-        end if
-    end if
-
-    return node
-end function
-
 function CreateMediaContentNode(item as object) as object
     if item = invalid or type(item) <> "roAssociativeArray" then return invalid
 
@@ -1835,6 +1788,11 @@ function IsItemBlacklisted(item as object) as boolean
     end if
 
     return false
+end function
+
+' Whether NSFW titles stay out of Seerr's rows, which they do unless the viewer let them in
+function seerrBlocksNsfw() as boolean
+    return GetSeerrGlobalConfig().blockNsfw
 end function
 
 function IsItemNsfw(item as object) as boolean

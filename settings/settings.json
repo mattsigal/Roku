@@ -541,6 +541,28 @@
             "type": ""
           },
           {
+            "title": "Media type badges",
+            "description": "Show MOVIE / SERIES labels on external home-row cards",
+            "settingName": "ui.home.mediaTypeBadgeBehavior",
+            "glyph": "info_outline",
+            "type": "radio",
+            "default": "always",
+            "options": [
+              {
+                "title": "Always",
+                "id": "always"
+              },
+              {
+                "title": "Mixed rows only",
+                "id": "mixedRowsOnly"
+              },
+              {
+                "title": "Never",
+                "id": "never"
+              }
+            ]
+          },
+          {
             "title": "Continue Watching and Next Up",
             "description": "How recently watched titles are shown",
             "type": "section"

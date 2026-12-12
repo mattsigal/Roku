@@ -102,11 +102,7 @@ sub init()
     clearHud()
     updateFooter()
 
-    m.configCache = GetSeerrConfig()
-    m.blockNsfwCache = true
-    if m.configCache <> invalid and m.configCache.blockNsfw <> invalid
-        m.blockNsfwCache = m.configCache.blockNsfw
-    end if
+    m.blockNsfwCache = seerrBlocksNsfw()
 
     m.top.observeField("genreId", "onBrowseTargetChanged")
     m.top.observeField("genreName", "onGenreNameChanged")
@@ -432,7 +428,6 @@ function cardFor(item as object) as dynamic
     node = CreateMediaContentNode(item)
     if not isValid(node) then return invalid
     node.addFields({
-        cardKind: "poster",
         posterSize: m.posterSize,
         maskUri: "pkg:/images/seerr/gridMask189.webp",
         focusStyle: m.expansion ? "grow" : "ring",
