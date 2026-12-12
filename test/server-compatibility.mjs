@@ -150,7 +150,7 @@ const selections = {
     'components/video/VideoPlayerView.bs': ['startEmbyPreview', 'nextTranscodeStep', 'retryAction', 'retryFrom', 'streamSummary', 'liveFallbackMethod', 'liveReResolveRequest', 'rewindStartupStall', 'liveHoldback', 'noteLivePoint', 'liveReconnectingLabel', 'rokuAudioTrack'],
     'components/itemMenu/ItemMenuTask.bs': ['playlistRenumbered'],
     'components/home/homeRowStack.bs': ['blurMatchingLoadWidth'],
-    'components/home/HomeItem.bs': ['onPosterLoadStatusChanged', 'retryPoster'],
+    'components/home/HomeItem.bs': ['onPosterLoadStatusChanged', 'retryPoster', 'fitPosterMask'],
     'components/home/HomeRows.bs': ['toNormalizedString', 'seerrCardKey'],
     'components/home/CarouselPanel.bs': ['outsideCard', 'panelKey'],
     'components/tasks/FetchRatingsTask.bs': ['ratingsCacheKey'],

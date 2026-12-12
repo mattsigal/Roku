@@ -110,6 +110,22 @@ namespace homeCards
         return m.imageSizeQuery[2].ReplaceAll(sized, "\1" + homeCards.CARD_IMAGE_QUALITY)
     end function
 
+    ' The two colors of the tile My Media draws for a library with no art, by its glyph
+    function LibraryTileColors(glyph as string) as object
+        colors = {
+            movie_rounded: ["0x2D5E8FFF", "0x123242FF"],
+            tv_rounded: ["0x2D8F8FFF", "0x12423AFF"],
+            music_note_rounded: ["0x8F2D5EFF", "0x421232FF"],
+            menu_book_rounded: ["0x8F562DFF", "0x421E12FF"],
+            live_tv_rounded: ["0x8E2932FF", "0x41101DFF"],
+            photo_library_rounded: ["0x2D8F4EFF", "0x12421AFF"],
+            collections_bookmark_rounded: ["0x8F772DFF", "0x422E12FF"],
+            playlist_play_rounded: ["0x8F2D8FFF", "0x3A1242FF"],
+            sports_esports: ["0x593091FF", "0x1F1443FF"]
+        }
+        return colors[glyph] ?? ["0x454E5EFF", "0x1D242AFF"]
+    end function
+
     function AspectFor(itemType as dynamic, rowId as string, audioRow as boolean, imageType as string) as float
         if rowId = "mdblist_watching_now" or rowId = "watch_parties" or isSeerrFilterRow(rowId) then return 16 / 9
         if audioRow then return 1.0
